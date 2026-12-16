@@ -1,8 +1,33 @@
-<h1>Monitor de Vulnerabilidades</h1>
-<input id="busca" placeholder="Buscar por CVE, fornecedor ou produto..." />
-<p id="contador"></p>
-<table>
-  <thead><tr><th>CVE</th><th>Fornecedor</th><th>Produto</th><th>Adicionada em</th><th>Ransomware</th></tr></thead>
-  <tbody id="linhas"></tbody>
-</table>
-<script type="module" src="/src/main.ts"></script>
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Monitor de Vulnerabilidades</title>
+  </head>
+  <body>
+    <h1>Monitor de Vulnerabilidades</h1>
+
+    <section class="cards">
+      <div class="card"><span id="total">-</span><small>CVEs no catálogo</small></div>
+      <div class="card"><span id="recentes">-</span><small>Adicionadas nos últimos 30 dias</small></div>
+      <div class="card"><span id="ransomware">-</span><small>Usadas em ransomware</small></div>
+    </section>
+
+    <div class="filtros">
+      <input id="busca" placeholder="Buscar por CVE, fornecedor ou produto..." />
+      <select id="fornecedor"><option value="">Todos os fornecedores</option></select>
+      <label><input type="checkbox" id="so-ransomware" /> Só ransomware</label>
+    </div>
+
+    <p id="contador"></p>
+    <table>
+      <thead>
+        <tr><th>CVE</th><th>Fornecedor</th><th>Produto</th><th>Adicionada em</th><th>Ransomware</th></tr>
+      </thead>
+      <tbody id="linhas"></tbody>
+    </table>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
